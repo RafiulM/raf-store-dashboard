@@ -1,7 +1,7 @@
 {
   "id": "postgres",
-  "name": "Base Postgres",
-  "description": "An AI-friendly foundation with Drizzle and PostgreSQL.",
+  "name": "Raf Store",
+  "description": "Dashboard penjualan pribadi untuk Tokopedia, Shopee, dan toko offline.",
   "baseVersion": "0.1.0",
   "database": "postgresql"
 }

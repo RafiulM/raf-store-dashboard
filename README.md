@@ -1,8 +1,43 @@
-# Base Postgres — ngodingpakeai starters
+# Raf Store — dashboard penjualan
 
-The PostgreSQL edition of the base starter: **Next.js, Drizzle ORM, PostgreSQL, Better Auth, Tailwind CSS, shadcn/ui, and Motion**. It includes working accounts, a blank protected app, an authenticated Notes API demonstrating the backend standard, project skills, and Context7 configuration.
+Aplikasi pencatatan penjualan pribadi untuk **Tokopedia, Shopee, dan toko offline**, dibangun di atas starter **Next.js, Drizzle ORM, PostgreSQL, Better Auth, Tailwind CSS** dari ngodingpakeai.
 
-This is an independent starter. Use it as the foundation for your dashboard, chatbot, or another app.
+## Fitur
+
+- **Dashboard** — omzet & transaksi hari ini/bulan ini, grafik tren 7/30 hari/bulan ini/rentang kustom, mode total atau per channel, tooltip omzet + jumlah transaksi, rincian per channel, transaksi terbaru, refresh otomatis 30 detik.
+- **Transaksi** — catat penjualan dengan total otomatis, validasi, filter tanggal/channel/pencarian, edit, hapus dengan konfirmasi, pagination, notifikasi sukses.
+- **Laporan** — preset periode, ringkasan omzet/barang terjual/rata-rata/channel terbaik, rekap & komposisi per channel, rincian transaksi, unduh CSV (data + rekap).
+- Data disimpan di PostgreSQL milik masing-masing akun (Better Auth). Channel awal: Tokopedia, Shopee, Toko Offline.
+
+## Menjalankan
+
+```sh
+npm run setup        # sekali: install, env, PostgreSQL Docker, migrasi
+npm run db:seed      # opsional: 60 hari transaksi contoh untuk akun pertama
+npm run dev -- --port 3100
+```
+
+Buka `http://localhost:3100`, daftar di `/sign-up`, lalu masuk ke `/dashboard`. Untuk mengisi data contoh, jalankan `npm run db:seed` setelah akun pertama dibuat (seed dilewati bila sudah ada transaksi).
+
+API utama: `/api/dashboard`, `/api/dashboard/trend`, `/api/sales`, `/api/sales/[id]`, `/api/reports`, `/api/reports/export`, `/api/channels`. Semua butuh sesi login.
+
+### Akses publik untuk testing (Cloudflare Tunnel)
+
+```sh
+cloudflared tunnel --url http://localhost:3100 --no-autoupdate
+```
+
+Salin URL `https://<acak>.trycloudflare.com` yang muncul, lalu:
+
+1. Set `BETTER_AUTH_URL="https://<acak>.trycloudflare.com"` di `.env.local`.
+2. Tambahkan host tunnel ke `allowedDevOrigins` di `next.config.ts` dan `trustedOrigins` di `src/lib/auth.ts`.
+3. Restart `npm run dev`.
+
+URL quick tunnel berubah setiap kali tunnel dijalankan ulang, jadi langkah 1–3 diulang. Untuk URL tetap, gunakan named tunnel Cloudflare dengan domain sendiri. Jangan biarkan dev server ini terbuka publik dalam waktu lama.
+
+## Starter asal
+
+The PostgreSQL edition of the base starter: **Next.js, Drizzle ORM, PostgreSQL, Better Auth, Tailwind CSS, shadcn/ui, and Motion**. It includes working accounts, an authenticated Notes API demonstrating the backend standard, project skills, and Context7 configuration.
 
 ## Start here
 

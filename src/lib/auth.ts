@@ -12,6 +12,11 @@ import { ac, ADMIN_ROLES, DEFAULT_ROLE, roles } from "@/lib/permissions";
 export const auth = betterAuth({
   appName: siteConfig.name,
   baseURL: env.BETTER_AUTH_URL,
+  trustedOrigins: [
+    env.BETTER_AUTH_URL,
+    "http://localhost:3100",
+    "http://127.0.0.1:3100",
+  ],
   secret: env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, { provider: "pg", schema }),
   advanced: { cookiePrefix: `ngodingpakeai-${siteConfig.id}` },
