@@ -91,7 +91,7 @@ No model API key is required by the app. The AI integration supports your coding
 | Roles          | Better Auth access control, permission-guarded API routes and admin page     |
 | UI             | Tailwind v4, shadcn/ui primitives, Lucide icons, Motion with reduced motion  |
 | AI workflow    | AGENTS.md + agent.md, four project skills, Context7 configs for four editors |
-| Quality        | Lint, types, formatting, real PostgreSQL tests, browser auth tests, CI       |
+| Quality        | Lint, types, formatting, real PostgreSQL tests, browser auth tests            |
 | Derivatives    | Safe source copier retaining PostgreSQL tooling and base version metadata    |
 
 ## Backend example
